@@ -88,7 +88,7 @@
   .form-row{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
   .form-row label{font-size:13px;font-weight:700;color:var(--text)}
   .form-row label .req{color:var(--red)}
-  .form-row input,.form-row textarea,.form-row select{padding:12px 14px;border:2px solid var(--border);border-radius:11px;font-family:inherit;font-size:14px;background:var(--card);color:var(--text);outline:none;transition:.2s}
+  .form-row input,.form-row textarea,.form-row select{padding:12px 14px;border:2px solid var(--border);border-radius:11px;font-family:inherit;font-size:14px;background:var(--card);color:var(--text);outline:none;transition:.2s;width:100%}
   .form-row textarea{resize:vertical;min-height:80px}
   .form-row input:focus,.form-row textarea:focus,.form-row select:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(124,58,237,.12)}
   .form-2col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -208,7 +208,7 @@
       </div>
       <div class="form-row">
         <label>اسم المعلمة <span class="req">*</span></label>
-        <select id="f-teacher" required></select>
+        <input type="text" id="f-teacher" required placeholder="اكتبي اسمك الكامل" autocomplete="off">
       </div>
       <div class="form-row">
         <label>عنوان الإنجاز <span class="req">*</span></label>
@@ -249,17 +249,7 @@
 
 <script>
 const CONFIG = {
-  schoolName: 'ابتدائية تحفيظ القرآن بواعر',
-  teachers: [
-    'أ. نورة السالم',
-    'أ. منى العتيبي',
-    'أ. هدى القحطاني',
-    'أ. ريم الشهري',
-    'أ. سارة الدوسري',
-    'أ. لمى الحربي',
-    'أ. جواهر الزهراني',
-    'أ. عبير المالكي'
-  ]
+  schoolName: 'ابتدائية تحفيظ القرآن بواعر'
 };
 
 const API_URL = 'https://script.google.com/macros/s/AKfycbymQmG6MAqEVeYQ9IP1B3G-fQH17dribR31HwAO1xArVHI6zygKVnXX4ePkof_CAyNI0w/exec';
@@ -354,14 +344,18 @@ function openModal(typeKey) {
   iconEl.textContent = info.icon;
   iconEl.style.background = info.bg;
   iconEl.style.color = info.color;
-  const teacherSel = document.getElementById('f-teacher');
-  teacherSel.innerHTML = '<option value="">— اختر —</option>' +
-    CONFIG.teachers.map(t => `<option value="${t}">${t}</option>`).join('');
+
+  // تفريغ النموذج بالكامل
   document.getElementById('achievement-form').reset();
   document.getElementById('f-date').value = todayStr();
   document.getElementById('f-status').value = 'منجز';
+  // حقل اسم المعلمة يبقى فارغًا دائمًا
+  document.getElementById('f-teacher').value = '';
+
   document.getElementById('modal-backdrop').classList.add('active');
   document.body.style.overflow = 'hidden';
+  // تركيز المؤشر على حقل الاسم
+  setTimeout(() => document.getElementById('f-teacher').focus(), 100);
 }
 
 function closeModal() {
@@ -383,7 +377,7 @@ async function submitAchievement(e) {
 
   const data = {
     date: normDate(document.getElementById('f-date').value),
-    teacher: document.getElementById('f-teacher').value,
+    teacher: document.getElementById('f-teacher').value.trim(),
     type: selectedType,
     title: document.getElementById('f-title').value.trim(),
     desc: document.getElementById('f-desc').value.trim(),
@@ -442,11 +436,11 @@ function generateDemo() {
   const today = new Date();
   const items = [];
   const sample = [
-    { teacher: CONFIG.teachers[0], type: 'توجيه طلابي', title: 'متابعة طالبة متكررة الغياب', ben: 1, status: 'منجز' },
-    { teacher: CONFIG.teachers[1], type: 'نشاط مدرسي', title: 'تنظيم مسابقة ثقافية', ben: 25, status: 'منجز' },
-    { teacher: CONFIG.teachers[2], type: 'إذاعة مدرسية', title: 'إشراف على إذاعة الصباح', ben: 40, status: 'منجز' },
-    { teacher: CONFIG.teachers[3], type: 'مناوبة', title: 'مناوبة الفسحة الأولى', ben: 0, status: 'منجز' },
-    { teacher: CONFIG.teachers[4], type: 'حصة انتظار', title: 'حصة انتظار صف ثاني', ben: 22, status: 'قيد المتابعة' }
+    { teacher: 'أ. نورة السالم', type: 'توجيه طلابي', title: 'متابعة طالبة متكررة الغياب', ben: 1, status: 'منجز' },
+    { teacher: 'أ. منى العتيبي', type: 'نشاط مدرسي', title: 'تنظيم مسابقة ثقافية', ben: 25, status: 'منجز' },
+    { teacher: 'أ. هدى القحطاني', type: 'إذاعة مدرسية', title: 'إشراف على إذاعة الصباح', ben: 40, status: 'منجز' },
+    { teacher: 'أ. ريم الشهري', type: 'مناوبة', title: 'مناوبة الفسحة الأولى', ben: 0, status: 'منجز' },
+    { teacher: 'أ. سارة الدوسري', type: 'حصة انتظار', title: 'حصة انتظار صف ثاني', ben: 22, status: 'قيد المتابعة' }
   ];
   sample.forEach((s, i) => {
     const d = new Date(today);
@@ -465,7 +459,7 @@ function refreshUI() {
 
   const todayCount = allAchievements.filter(a => normDate(a.date) === today).length;
   const total = allAchievements.length;
-  const teachers = new Set(allAchievements.map(a => a.teacher).filter(Boolean)).size;
+  const teachers = new Set(allAchievements.map(a => (a.teacher || '').trim()).filter(Boolean)).size;
   const benef = allAchievements.reduce((s, a) => s + (parseInt(a.beneficiaries) || 0), 0);
 
   document.getElementById('stat-today').textContent = todayCount;
@@ -524,7 +518,7 @@ function printReport() {
   const sorted = [...allAchievements].sort((a, b) => normDate(b.date).localeCompare(normDate(a.date)));
   const today = new Date().toLocaleDateString('ar-SA');
   const total = sorted.length;
-  const teachersCount = new Set(sorted.map(a => a.teacher).filter(Boolean)).size;
+  const teachersCount = new Set(sorted.map(a => (a.teacher || '').trim()).filter(Boolean)).size;
   const benef = sorted.reduce((s, a) => s + (parseInt(a.beneficiaries) || 0), 0);
 
   const html = `
