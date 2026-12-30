@@ -244,7 +244,7 @@
 <div id="print-area"></div>
 
 <footer class="footer">
-  <p>نظام إنجازات المعلمات اليومية • جميع البيانات تُحفظ تلقائيًا في Google Sheets</p>
+  <p>جميع الحقوق محفوظة لمدرسة ابتدائية تحفيظ القرآن بواعر</p>
 </footer>
 
 <script>
@@ -345,16 +345,13 @@ function openModal(typeKey) {
   iconEl.style.background = info.bg;
   iconEl.style.color = info.color;
 
-  // تفريغ النموذج بالكامل
   document.getElementById('achievement-form').reset();
   document.getElementById('f-date').value = todayStr();
   document.getElementById('f-status').value = 'منجز';
-  // حقل اسم المعلمة يبقى فارغًا دائمًا
   document.getElementById('f-teacher').value = '';
 
   document.getElementById('modal-backdrop').classList.add('active');
   document.body.style.overflow = 'hidden';
-  // تركيز المؤشر على حقل الاسم
   setTimeout(() => document.getElementById('f-teacher').focus(), 100);
 }
 
@@ -591,7 +588,7 @@ function printReport() {
           `).join('')}
         </tbody>
       </table>
-      <div class="footer">تم إنشاء التقرير آليًا بواسطة نظام إنجازات المعلمات</div>
+      <div class="footer">جميع الحقوق محفوظة لمدرسة ابتدائية تحفيظ القرآن بواعر</div>
       <script>
         window.onload = () => { window.print(); };
       <\/script>
