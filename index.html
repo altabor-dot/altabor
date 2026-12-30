@@ -4,260 +4,103 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>إنجازات المعلمات اليومية</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237c3aed'/%3E%3Cstop offset='1' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Crect x='18' y='14' width='28' height='38' rx='6' fill='%23fff'/%3E%3Crect x='24' y='10' width='16' height='8' rx='4' fill='%237c3aed'/%3E%3Cpath d='M23 34 l6 6 l13 -14' fill='none' stroke='%237c3aed' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#7c3aed">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
   :root{
-    --purple:#7c3aed;
-    --pink:#ec4899;
-    --blue:#0ea5e9;
-    --green:#10b981;
-    --amber:#f59e0b;
-    --indigo:#6366f1;
-    --cyan:#06b6d4;
-    --red:#ef4444;
-    --text:#1e293b;
-    --muted:#64748b;
-    --bg:#f8fafc;
-    --card:#ffffff;
-    --border:#e2e8f0;
+    --purple:#7c3aed; --pink:#ec4899; --blue:#0ea5e9; --green:#10b981;
+    --amber:#f59e0b; --indigo:#6366f1; --cyan:#06b6d4; --red:#ef4444;
+    --text:#1e293b; --muted:#64748b; --bg:#f8fafc; --card:#ffffff; --border:#e2e8f0;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{
-    font-family:'Tajawal',system-ui,sans-serif;
-    background:var(--bg);color:var(--text);line-height:1.7;
-    min-height:100vh;
-  }
+  body{font-family:'Tajawal',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;min-height:100vh}
 
-  /* ═════ Header ═════ */
-  .hero{
-    background:linear-gradient(135deg,#7c3aed 0%,#a855f7 40%,#ec4899 100%);
-    padding:52px 24px 86px;color:#fff;position:relative;overflow:hidden;
-  }
-  .hero::before{
-    content:'';position:absolute;top:-100px;right:-100px;
-    width:400px;height:400px;background:rgba(255,255,255,.08);border-radius:50%;
-  }
-  .hero::after{
-    content:'';position:absolute;bottom:-150px;left:-100px;
-    width:500px;height:500px;background:rgba(255,255,255,.06);border-radius:50%;
-  }
-  .hero-inner{
-    max-width:1200px;margin:0 auto;position:relative;z-index:1;
-    text-align:center;
-  }
-  .hero-badge{
-    display:inline-flex;align-items:center;gap:6px;
-    background:rgba(255,255,255,.15);backdrop-filter:blur(10px);
-    padding:6px 16px;border-radius:999px;font-size:13px;font-weight:600;
-    margin-bottom:18px;border:1px solid rgba(255,255,255,.2);
-  }
-  .hero h1{
-    font-size:38px;font-weight:900;margin:0 auto 14px;
-    line-height:1.35;text-align:center;
-    text-shadow:0 4px 18px rgba(0,0,0,.12);
-  }
-  .hero-school{
-    display:inline-flex;align-items:center;justify-content:center;gap:8px;
-    background:rgba(255,255,255,.14);backdrop-filter:blur(8px);
-    border:1px solid rgba(255,255,255,.22);
-    padding:9px 20px;border-radius:999px;
-    font-size:15px;font-weight:700;margin:0 auto 10px;
-  }
-  .hero-principal{
-    font-size:14px;font-weight:600;opacity:.95;
-    text-align:center;margin-top:4px;
-  }
+  .hero{background:linear-gradient(135deg,#7c3aed 0%,#a855f7 40%,#ec4899 100%);padding:52px 24px 86px;color:#fff;position:relative;overflow:hidden}
+  .hero::before{content:'';position:absolute;top:-100px;right:-100px;width:400px;height:400px;background:rgba(255,255,255,.08);border-radius:50%}
+  .hero::after{content:'';position:absolute;bottom:-150px;left:-100px;width:500px;height:500px;background:rgba(255,255,255,.06);border-radius:50%}
+  .hero-inner{max-width:1200px;margin:0 auto;position:relative;z-index:1;text-align:center}
+  .hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.15);backdrop-filter:blur(10px);padding:6px 16px;border-radius:999px;font-size:13px;font-weight:600;margin-bottom:18px;border:1px solid rgba(255,255,255,.2)}
+  .hero h1{font-size:38px;font-weight:900;margin:0 auto 14px;line-height:1.35;text-align:center;text-shadow:0 4px 18px rgba(0,0,0,.12)}
+  .hero-school{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:rgba(255,255,255,.14);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.22);padding:9px 20px;border-radius:999px;font-size:15px;font-weight:700;margin:0 auto 10px}
+  .hero-principal{font-size:14px;font-weight:600;opacity:.95;text-align:center;margin-top:4px}
 
-  /* ═════ Stats ═════ */
-  .stats-wrap{
-    max-width:1200px;margin:-50px auto 0;padding:0 24px;position:relative;z-index:2;
-  }
-  .stats{
-    display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;
-  }
-  .stat{
-    background:var(--card);padding:20px;border-radius:18px;
-    box-shadow:0 8px 32px rgba(15,23,42,.08);border:1px solid var(--border);
-    display:flex;align-items:center;gap:14px;transition:.25s;
-  }
+  .stats-wrap{max-width:1200px;margin:-50px auto 0;padding:0 24px;position:relative;z-index:2}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px}
+  .stat{background:var(--card);padding:20px;border-radius:18px;box-shadow:0 8px 32px rgba(15,23,42,.08);border:1px solid var(--border);display:flex;align-items:center;gap:14px;transition:.25s}
   .stat:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(15,23,42,.12)}
-  .stat-icon{
-    width:52px;height:52px;border-radius:14px;display:flex;
-    align-items:center;justify-content:center;font-size:24px;flex-shrink:0;
-  }
+  .stat-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
   .stat-info{flex:1;min-width:0}
   .stat-label{font-size:12px;color:var(--muted);font-weight:600;margin-bottom:2px}
   .stat-value{font-size:24px;font-weight:800;color:var(--text);line-height:1.2}
+  .stat-sub{font-size:10.5px;color:var(--muted);margin-top:2px}
 
-  /* ═════ Container ═════ */
   .container{max-width:1200px;margin:0 auto;padding:40px 24px 60px}
-
-  /* ═════ Section ═════ */
   .section{margin-bottom:48px}
-  .section-head{
-    display:flex;justify-content:space-between;align-items:center;
-    margin-bottom:24px;flex-wrap:wrap;gap:12px;
-  }
-  .section-head h2{
-    font-size:22px;font-weight:800;color:var(--text);
-    display:flex;align-items:center;gap:10px;
-  }
-  .section-head h2::before{
-    content:'';width:5px;height:24px;background:var(--purple);border-radius:3px;
-  }
+  .section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:12px}
+  .section-head h2{font-size:22px;font-weight:800;color:var(--text);display:flex;align-items:center;gap:10px}
+  .section-head h2::before{content:'';width:5px;height:24px;background:var(--purple);border-radius:3px}
   .section-desc{font-size:14px;color:var(--muted);margin-top:4px}
 
-  /* ═════ Type Cards ═════ */
-  .type-grid{
-    display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;
-  }
-  .type-card{
-    background:var(--card);border:2px solid var(--border);border-radius:18px;
-    padding:22px;cursor:pointer;transition:.25s;text-align:center;
-    font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:12px;
-    position:relative;overflow:hidden;
-  }
-  .type-card::before{
-    content:'';position:absolute;top:0;left:0;right:0;height:4px;
-    background:var(--card-color,var(--purple));opacity:0;transition:.25s;
-  }
-  .type-card:hover{
-    transform:translateY(-4px);border-color:var(--card-color,var(--purple));
-    box-shadow:0 12px 32px rgba(15,23,42,.12);
-  }
+  .type-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+  .type-card{background:var(--card);border:2px solid var(--border);border-radius:18px;padding:22px;cursor:pointer;transition:.25s;text-align:center;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:12px;position:relative;overflow:hidden}
+  .type-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--card-color,var(--purple));opacity:0;transition:.25s}
+  .type-card:hover{transform:translateY(-4px);border-color:var(--card-color,var(--purple));box-shadow:0 12px 32px rgba(15,23,42,.12)}
   .type-card:hover::before{opacity:1}
   .type-card:hover .type-icon{transform:scale(1.15)}
-  .type-icon{
-    font-size:36px;transition:.25s;
-    width:64px;height:64px;border-radius:50%;display:flex;
-    align-items:center;justify-content:center;
-    background:var(--icon-bg,rgba(124,58,237,.1));
-  }
+  .type-icon{font-size:36px;transition:.25s;width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--icon-bg,rgba(124,58,237,.1))}
   .type-name{font-size:15px;font-weight:700;color:var(--text)}
   .type-hint{font-size:12px;color:var(--muted);font-weight:500}
 
-  /* ═════ Recent List ═════ */
   .recent-list{display:flex;flex-direction:column;gap:12px}
-  .recent-item{
-    background:var(--card);padding:16px 20px;border-radius:14px;
-    border:1px solid var(--border);display:flex;align-items:flex-start;
-    gap:14px;transition:.2s;
-  }
+  .recent-item{background:var(--card);padding:16px 20px;border-radius:14px;border:1px solid var(--border);display:flex;align-items:flex-start;gap:14px;transition:.2s}
   .recent-item:hover{box-shadow:0 4px 16px rgba(15,23,42,.06)}
-  .recent-type-dot{
-    width:36px;height:36px;border-radius:10px;display:flex;
-    align-items:center;justify-content:center;font-size:18px;flex-shrink:0;
-  }
+  .recent-type-dot{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
   .recent-body{flex:1;min-width:0}
   .recent-title{font-size:14px;font-weight:700;color:var(--text);margin-bottom:4px}
   .recent-meta{font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px}
   .recent-meta span{display:inline-flex;align-items:center;gap:4px}
-  .recent-date{
-    font-size:11px;color:var(--muted);font-weight:600;
-    white-space:nowrap;flex-shrink:0;
-  }
-  .empty-state{
-    text-align:center;padding:48px 20px;color:var(--muted);
-    background:var(--card);border-radius:14px;border:1px dashed var(--border);
-  }
+  .recent-date{font-size:11px;color:var(--muted);font-weight:600;white-space:nowrap;flex-shrink:0}
+  .empty-state{text-align:center;padding:48px 20px;color:var(--muted);background:var(--card);border-radius:14px;border:1px dashed var(--border)}
   .empty-state .icon{font-size:48px;margin-bottom:12px}
   .empty-state p{font-size:14px}
 
-  /* ═════ Buttons ═════ */
-  .btn{
-    font-family:inherit;font-size:14px;font-weight:700;
-    padding:12px 22px;border-radius:12px;border:none;
-    cursor:pointer;transition:.2s;display:inline-flex;align-items:center;
-    justify-content:center;gap:8px;text-decoration:none;
-  }
-  .btn-primary{
-    background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff;
-    box-shadow:0 4px 16px rgba(124,58,237,.35);
-  }
+  .btn{font-family:inherit;font-size:14px;font-weight:700;padding:12px 22px;border-radius:12px;border:none;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+  .btn-primary{background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff;box-shadow:0 4px 16px rgba(124,58,237,.35)}
   .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(124,58,237,.45)}
   .btn-primary:disabled{opacity:.6;cursor:not-allowed;transform:none}
-  .btn-ghost{
-    background:var(--card);color:var(--text);border:2px solid var(--border);
-  }
+  .btn-ghost{background:var(--card);color:var(--text);border:2px solid var(--border)}
   .btn-ghost:hover{background:#f1f5f9;border-color:var(--purple);color:var(--purple)}
 
-  /* ═════ Modal ═════ */
-  .modal-backdrop{
-    position:fixed;inset:0;background:rgba(15,23,42,.6);
-    backdrop-filter:blur(4px);z-index:1000;display:none;
-    align-items:center;justify-content:center;padding:20px;
-    animation:fadeIn .2s ease;
-  }
+  .modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.6);backdrop-filter:blur(4px);z-index:1000;display:none;align-items:center;justify-content:center;padding:20px;animation:fadeIn .2s ease}
   .modal-backdrop.active{display:flex}
   @keyframes fadeIn{from{opacity:0}to{opacity:1}}
-  @keyframes slideUp{
-    from{opacity:0;transform:translateY(20px) scale(.98)}
-    to{opacity:1;transform:translateY(0) scale(1)}
-  }
-  .modal{
-    background:var(--card);border-radius:22px;max-width:560px;width:100%;
-    max-height:90vh;overflow-y:auto;box-shadow:0 24px 64px rgba(15,23,42,.25);
-    animation:slideUp .25s ease;
-  }
-  .modal-header{
-    padding:24px 24px 16px;border-bottom:1px solid var(--border);
-    display:flex;justify-content:space-between;align-items:center;
-    position:sticky;top:0;background:var(--card);z-index:1;border-radius:22px 22px 0 0;
-  }
+  @keyframes slideUp{from{opacity:0;transform:translateY(20px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+  .modal{background:var(--card);border-radius:22px;max-width:560px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:0 24px 64px rgba(15,23,42,.25);animation:slideUp .25s ease}
+  .modal-header{padding:24px 24px 16px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--card);z-index:1;border-radius:22px 22px 0 0}
   .modal-header-title{display:flex;align-items:center;gap:12px}
-  .modal-icon{
-    width:44px;height:44px;border-radius:12px;display:flex;
-    align-items:center;justify-content:center;font-size:22px;
-  }
+  .modal-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px}
   .modal-header h3{font-size:17px;font-weight:800;color:var(--text)}
-  .modal-close{
-    width:36px;height:36px;border-radius:10px;border:none;
-    background:#f1f5f9;color:var(--muted);cursor:pointer;
-    display:flex;align-items:center;justify-content:center;
-    font-size:20px;transition:.2s;
-  }
+  .modal-close{width:36px;height:36px;border-radius:10px;border:none;background:#f1f5f9;color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:20px;transition:.2s}
   .modal-close:hover{background:#fee2e2;color:var(--red)}
   .modal-body{padding:20px 24px 24px}
   .form-row{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
   .form-row label{font-size:13px;font-weight:700;color:var(--text)}
   .form-row label .req{color:var(--red)}
-  .form-row input,.form-row textarea,.form-row select{
-    padding:12px 14px;border:2px solid var(--border);border-radius:11px;
-    font-family:inherit;font-size:14px;background:var(--card);
-    color:var(--text);outline:none;transition:.2s;
-  }
+  .form-row input,.form-row textarea,.form-row select{padding:12px 14px;border:2px solid var(--border);border-radius:11px;font-family:inherit;font-size:14px;background:var(--card);color:var(--text);outline:none;transition:.2s}
   .form-row textarea{resize:vertical;min-height:80px}
-  .form-row input:focus,.form-row textarea:focus,.form-row select:focus{
-    border-color:var(--purple);box-shadow:0 0 0 3px rgba(124,58,237,.12);
-  }
+  .form-row input:focus,.form-row textarea:focus,.form-row select:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(124,58,237,.12)}
   .form-2col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .modal-footer{
-    padding-top:16px;border-top:1px solid var(--border);
-    display:flex;gap:10px;justify-content:flex-end;
-  }
+  .modal-footer{padding-top:16px;border-top:1px solid var(--border);display:flex;gap:10px;justify-content:flex-end}
 
-  /* ═════ Toast ═════ */
-  .toast{
-    position:fixed;bottom:24px;right:24px;background:#10b981;color:#fff;
-    padding:14px 22px;border-radius:12px;font-weight:700;font-size:14px;
-    box-shadow:0 8px 24px rgba(16,185,129,.4);z-index:2000;
-    opacity:0;transform:translateY(20px);transition:.3s;pointer-events:none;
-    display:flex;align-items:center;gap:10px;
-  }
+  .toast{position:fixed;bottom:24px;right:24px;background:#10b981;color:#fff;padding:14px 22px;border-radius:12px;font-weight:700;font-size:14px;box-shadow:0 8px 24px rgba(16,185,129,.4);z-index:2000;opacity:0;transform:translateY(20px);transition:.3s;pointer-events:none;display:flex;align-items:center;gap:10px}
   .toast.show{opacity:1;transform:translateY(0)}
   .toast.error{background:#ef4444;box-shadow:0 8px 24px rgba(239,68,68,.4)}
 
-  /* ═════ Print Area (hidden) ═════ */
   #print-area{display:none}
+  .footer{text-align:center;padding:32px 24px;color:var(--muted);font-size:13px;border-top:1px solid var(--border);margin-top:40px}
 
-  /* ═════ Footer ═════ */
-  .footer{
-    text-align:center;padding:32px 24px;color:var(--muted);
-    font-size:13px;border-top:1px solid var(--border);margin-top:40px;
-  }
-
-  /* ═════ Responsive ═════ */
   @media (max-width:640px){
     .hero{padding:36px 20px 72px}
     .hero h1{font-size:26px}
@@ -276,32 +119,20 @@
     .modal-backdrop{padding:10px;align-items:flex-end}
     .modal{max-height:95vh;border-radius:22px 22px 0 0}
   }
-
-  @media (max-width:400px){
-    .type-grid{grid-template-columns:1fr}
-  }
+  @media (max-width:400px){.type-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 
-<!-- ═════ HERO ═════ -->
 <header class="hero">
   <div class="hero-inner">
     <div class="hero-badge">✨ نظام الإنجازات</div>
-
     <h1>إنجازات المعلمات اليومية</h1>
-
-    <div class="hero-school">
-      🏫 مدرسة: ابتدائية تحفيظ القرآن بواعر
-    </div>
-
-    <div class="hero-principal">
-      👩‍💼 مديرة المدرسة: فاطمة علي عبدالله آل عوير
-    </div>
+    <div class="hero-school">🏫 مدرسة: ابتدائية تحفيظ القرآن بواعر</div>
+    <div class="hero-principal">👩‍💼 مديرة المدرسة: فاطمة علي عبدالله آل عوير</div>
   </div>
 </header>
 
-<!-- ═════ STATS ═════ -->
 <div class="stats-wrap">
   <div class="stats">
     <div class="stat">
@@ -309,6 +140,7 @@
       <div class="stat-info">
         <div class="stat-label">إنجازات اليوم</div>
         <div class="stat-value" id="stat-today">0</div>
+        <div class="stat-sub" id="stat-today-date"></div>
       </div>
     </div>
     <div class="stat">
@@ -335,10 +167,7 @@
   </div>
 </div>
 
-<!-- ═════ CONTENT ═════ -->
 <main class="container">
-
-  <!-- Types -->
   <section class="section">
     <div class="section-head">
       <div>
@@ -349,7 +178,6 @@
     <div class="type-grid" id="type-grid"></div>
   </section>
 
-  <!-- Recent -->
   <section class="section">
     <div class="section-head">
       <div>
@@ -359,16 +187,11 @@
       <button class="btn btn-ghost" onclick="printReport()">🖨️ طباعة التقرير الكامل</button>
     </div>
     <div class="recent-list" id="recent-list">
-      <div class="empty-state">
-        <div class="icon">⏳</div>
-        <p>جاري تحميل الإنجازات...</p>
-      </div>
+      <div class="empty-state"><div class="icon">⏳</div><p>جاري تحميل الإنجازات...</p></div>
     </div>
   </section>
-
 </main>
 
-<!-- ═════ MODAL ═════ -->
 <div class="modal-backdrop" id="modal-backdrop">
   <div class="modal">
     <div class="modal-header">
@@ -417,21 +240,14 @@
   </div>
 </div>
 
-<!-- ═════ TOAST ═════ -->
 <div class="toast" id="toast"></div>
-
-<!-- ═════ PRINT AREA ═════ -->
 <div id="print-area"></div>
 
-<!-- ═════ FOOTER ═════ -->
 <footer class="footer">
   <p>نظام إنجازات المعلمات اليومية • جميع البيانات تُحفظ تلقائيًا في Google Sheets</p>
 </footer>
 
 <script>
-// ══════════════════════════════════════════════════════════════
-//  ⚙️ الإعدادات — عدّلي هذه حسب مدرستك
-// ══════════════════════════════════════════════════════════════
 const CONFIG = {
   schoolName: 'ابتدائية تحفيظ القرآن بواعر',
   teachers: [
@@ -446,12 +262,8 @@ const CONFIG = {
   ]
 };
 
-// 🔗 رابط Google Apps Script
 const API_URL = 'https://script.google.com/macros/s/AKfycbymQmG6MAqEVeYQ9IP1B3G-fQH17dribR31HwAO1xArVHI6zygKVnXX4ePkof_CAyNI0w/exec';
 
-// ══════════════════════════════════════════════════════════════
-//  أنواع الإنجازات (البطاقات)
-// ══════════════════════════════════════════════════════════════
 const TYPES = [
   { key:'توجيه طلابي', icon:'🎯', color:'#7c3aed', bg:'#ede9fe', hint:'إرشاد ومتابعة' },
   { key:'نشاط مدرسي', icon:'🎉', color:'#ec4899', bg:'#fce7f3', hint:'فعاليات وأنشطة' },
@@ -463,18 +275,43 @@ const TYPES = [
   { key:'أخرى', icon:'✨', color:'#64748b', bg:'#f1f5f9', hint:'إنجازات متنوعة' }
 ];
 
-// ══════════════════════════════════════════════════════════════
-//  الحالة العامة
-// ══════════════════════════════════════════════════════════════
 let allAchievements = [];
 let selectedType = null;
 
-// ══════════════════════════════════════════════════════════════
-//  أدوات مساعدة
-// ══════════════════════════════════════════════════════════════
 const pad = n => String(n).padStart(2, '0');
 const fmtDate = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const todayStr = () => fmtDate(new Date());
+
+function normDate(val) {
+  if (val === null || val === undefined || val === '') return '';
+  if (val instanceof Date) {
+    if (isNaN(val.getTime())) return '';
+    return fmtDate(val);
+  }
+  let s = String(val).trim();
+  if (!s) return '';
+  if (/^\d{4}-\d{1,2}-\d{1,2}/.test(s)) {
+    const p = s.slice(0, 10).split('-');
+    return `${p[0]}-${pad(parseInt(p[1]))}-${pad(parseInt(p[2]))}`;
+  }
+  const m = s.match(/^(\d{1,2})[\/\-\.](\d{1,2})[\/\-\.](\d{4})/);
+  if (m) {
+    let a = parseInt(m[1]), b = parseInt(m[2]);
+    const y = m[3];
+    if (a > 12) return `${y}-${pad(b)}-${pad(a)}`;
+    if (b > 12) return `${y}-${pad(a)}-${pad(b)}`;
+    return `${y}-${pad(b)}-${pad(a)}`;
+  }
+  if (typeof val === 'number') {
+    const msPerDay = 86400000;
+    const base = Date.UTC(1899, 11, 30);
+    const d = new Date(base + val * msPerDay);
+    return `${d.getUTCFullYear()}-${pad(d.getUTCMonth()+1)}-${pad(d.getUTCDate())}`;
+  }
+  const d = new Date(s);
+  if (!isNaN(d.getTime())) return fmtDate(d);
+  return s;
+}
 
 function toast(msg, isError = false) {
   const el = document.getElementById('toast');
@@ -491,14 +328,11 @@ function getTypeInfo(typeName) {
 function formatDateAr(dateStr) {
   if(!dateStr) return '';
   try {
-    const d = new Date(dateStr);
+    const d = new Date(dateStr + 'T00:00:00');
     return d.toLocaleDateString('ar-SA', {day:'numeric', month:'long'});
   } catch { return dateStr; }
 }
 
-// ══════════════════════════════════════════════════════════════
-//  رسم بطاقات الأنواع
-// ══════════════════════════════════════════════════════════════
 function renderTypeCards() {
   const grid = document.getElementById('type-grid');
   grid.innerHTML = TYPES.map(t => `
@@ -512,28 +346,20 @@ function renderTypeCards() {
   `).join('');
 }
 
-// ══════════════════════════════════════════════════════════════
-//  Modal
-// ══════════════════════════════════════════════════════════════
 function openModal(typeKey) {
   selectedType = typeKey;
   const info = getTypeInfo(typeKey);
-
   document.getElementById('modal-title').textContent = typeKey;
   const iconEl = document.getElementById('modal-icon');
   iconEl.textContent = info.icon;
   iconEl.style.background = info.bg;
   iconEl.style.color = info.color;
-
   const teacherSel = document.getElementById('f-teacher');
   teacherSel.innerHTML = '<option value="">— اختر —</option>' +
     CONFIG.teachers.map(t => `<option value="${t}">${t}</option>`).join('');
-
-  document.getElementById('f-date').value = todayStr();
   document.getElementById('achievement-form').reset();
   document.getElementById('f-date').value = todayStr();
   document.getElementById('f-status').value = 'منجز';
-
   document.getElementById('modal-backdrop').classList.add('active');
   document.body.style.overflow = 'hidden';
 }
@@ -547,20 +373,16 @@ function closeModal() {
 document.getElementById('modal-backdrop').addEventListener('click', e => {
   if (e.target.id === 'modal-backdrop') closeModal();
 });
-
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') closeModal();
 });
 
-// ══════════════════════════════════════════════════════════════
-//  حفظ إنجاز
-// ══════════════════════════════════════════════════════════════
 async function submitAchievement(e) {
   e.preventDefault();
   if(!selectedType) return;
 
   const data = {
-    date: document.getElementById('f-date').value,
+    date: normDate(document.getElementById('f-date').value),
     teacher: document.getElementById('f-teacher').value,
     type: selectedType,
     title: document.getElementById('f-title').value.trim(),
@@ -586,13 +408,10 @@ async function submitAchievement(e) {
         headers: {'Content-Type': 'text/plain;charset=utf-8'}
       });
     }
-
     allAchievements.push({ ...data, ts: Date.now() });
-
     toast('تم حفظ الإنجاز بنجاح');
     closeModal();
     refreshUI();
-
   } catch(err) {
     console.error('فشل الحفظ:', err);
     toast('تعذر الاتصال — تحققي من الإنترنت', true);
@@ -602,18 +421,17 @@ async function submitAchievement(e) {
   }
 }
 
-// ══════════════════════════════════════════════════════════════
-//  جلب البيانات من Google Sheets
-// ══════════════════════════════════════════════════════════════
 async function fetchAchievements() {
   if(!API_URL) {
     allAchievements = generateDemo();
     return;
   }
   try {
-    const res = await fetch(API_URL);
+    const res = await fetch(API_URL + '?t=' + Date.now());
     const data = await res.json();
-    allAchievements = Array.isArray(data) ? data : [];
+    allAchievements = Array.isArray(data)
+      ? data.map(d => ({ ...d, date: normDate(d.date) }))
+      : [];
   } catch(err) {
     console.error('فشل الجلب:', err);
     allAchievements = [];
@@ -634,26 +452,18 @@ function generateDemo() {
     const d = new Date(today);
     d.setDate(d.getDate() - Math.floor(i / 2));
     items.push({
-      date: fmtDate(d),
-      teacher: s.teacher,
-      type: s.type,
-      title: s.title,
-      desc: '',
-      beneficiaries: s.ben,
-      status: s.status,
-      ts: d.getTime()
+      date: fmtDate(d), teacher: s.teacher, type: s.type,
+      title: s.title, desc: '', beneficiaries: s.ben, status: s.status, ts: d.getTime()
     });
   });
   return items;
 }
 
-// ══════════════════════════════════════════════════════════════
-//  عرض الإحصائيات + القائمة
-// ══════════════════════════════════════════════════════════════
 function refreshUI() {
   const today = todayStr();
+  document.getElementById('stat-today-date').textContent = today;
 
-  const todayCount = allAchievements.filter(a => a.date === today).length;
+  const todayCount = allAchievements.filter(a => normDate(a.date) === today).length;
   const total = allAchievements.length;
   const teachers = new Set(allAchievements.map(a => a.teacher).filter(Boolean)).size;
   const benef = allAchievements.reduce((s, a) => s + (parseInt(a.beneficiaries) || 0), 0);
@@ -665,8 +475,7 @@ function refreshUI() {
 
   const recent = [...allAchievements]
     .sort((a, b) => {
-      const da = a.date || '';
-      const db = b.date || '';
+      const da = normDate(a.date), db = normDate(b.date);
       if(da !== db) return db.localeCompare(da);
       return (b.ts || 0) - (a.ts || 0);
     })
@@ -678,8 +487,7 @@ function refreshUI() {
       <div class="empty-state">
         <div class="icon">🌸</div>
         <p>لا توجد إنجازات بعد — اضغطي على أي بطاقة في الأعلى لتبدئي التسجيل</p>
-      </div>
-    `;
+      </div>`;
     return;
   }
 
@@ -697,9 +505,8 @@ function refreshUI() {
             <span>📌 ${escapeHtml(a.status || '')}</span>
           </div>
         </div>
-        <div class="recent-date">${formatDateAr(a.date)}</div>
-      </div>
-    `;
+        <div class="recent-date">${formatDateAr(normDate(a.date))}</div>
+      </div>`;
   }).join('');
 }
 
@@ -709,18 +516,13 @@ function escapeHtml(str) {
   return div.innerHTML;
 }
 
-// ══════════════════════════════════════════════════════════════
-//  طباعة التقرير
-// ══════════════════════════════════════════════════════════════
 function printReport() {
   if(allAchievements.length === 0) {
     toast('لا توجد إنجازات لطباعتها', true);
     return;
   }
-
-  const sorted = [...allAchievements].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  const sorted = [...allAchievements].sort((a, b) => normDate(b.date).localeCompare(normDate(a.date)));
   const today = new Date().toLocaleDateString('ar-SA');
-
   const total = sorted.length;
   const teachersCount = new Set(sorted.map(a => a.teacher).filter(Boolean)).size;
   const benef = sorted.reduce((s, a) => s + (parseInt(a.beneficiaries) || 0), 0);
@@ -735,42 +537,20 @@ function printReport() {
       <style>
         @page { size: A4; margin: 15mm; }
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body {
-          font-family: 'Tajawal', sans-serif;
-          padding: 20px; color: #1e293b; line-height: 1.6;
-        }
-        .header {
-          text-align: center; padding-bottom: 16px;
-          border-bottom: 3px double #7c3aed; margin-bottom: 20px;
-        }
+        body { font-family: 'Tajawal', sans-serif; padding: 20px; color: #1e293b; line-height: 1.6; }
+        .header { text-align: center; padding-bottom: 16px; border-bottom: 3px double #7c3aed; margin-bottom: 20px; }
         .header h1 { font-size: 22px; color: #7c3aed; font-weight: 800; margin-bottom: 4px; }
         .header h2 { font-size: 14px; color: #64748b; font-weight: 600; }
-        .meta {
-          display: flex; justify-content: space-between;
-          font-size: 12px; color: #64748b; margin-bottom: 16px; flex-wrap: wrap; gap: 8px;
-        }
-        .summary {
-          display: grid; grid-template-columns: repeat(4, 1fr);
-          gap: 12px; margin-bottom: 20px;
-        }
-        .summary-item {
-          background: #f3e8ff; padding: 14px; border-radius: 10px;
-          text-align: center; border: 1px solid #d8b4fe;
-        }
+        .meta { display: flex; justify-content: space-between; font-size: 12px; color: #64748b; margin-bottom: 16px; flex-wrap: wrap; gap: 8px; }
+        .summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+        .summary-item { background: #f3e8ff; padding: 14px; border-radius: 10px; text-align: center; border: 1px solid #d8b4fe; }
         .summary-item .num { font-size: 22px; font-weight: 800; color: #6d28d9; }
         .summary-item .lbl { font-size: 11px; color: #6d28d9; }
         table { width: 100%; border-collapse: collapse; font-size: 12px; }
-        th {
-          background: #7c3aed; color: #fff; padding: 10px 8px;
-          text-align: right; font-weight: 700;
-          -webkit-print-color-adjust: exact; print-color-adjust: exact;
-        }
+        th { background: #7c3aed; color: #fff; padding: 10px 8px; text-align: right; font-weight: 700; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
         td { padding: 8px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
         tbody tr:nth-child(even) { background: #faf5ff; }
-        .footer {
-          margin-top: 24px; text-align: center; font-size: 11px;
-          color: #94a3b8; padding-top: 12px; border-top: 1px solid #e2e8f0;
-        }
+        .footer { margin-top: 24px; text-align: center; font-size: 11px; color: #94a3b8; padding-top: 12px; border-top: 1px solid #e2e8f0; }
       </style>
     </head>
     <body>
@@ -783,22 +563,10 @@ function printReport() {
         <span>📋 إجمالي السجلات: ${total}</span>
       </div>
       <div class="summary">
-        <div class="summary-item">
-          <div class="num">${total}</div>
-          <div class="lbl">إجمالي الإنجازات</div>
-        </div>
-        <div class="summary-item">
-          <div class="num">${teachersCount}</div>
-          <div class="lbl">المعلمات</div>
-        </div>
-        <div class="summary-item">
-          <div class="num">${benef}</div>
-          <div class="lbl">المستفيدون</div>
-        </div>
-        <div class="summary-item">
-          <div class="num">${new Set(sorted.map(a => a.type)).size}</div>
-          <div class="lbl">أنواع الإنجازات</div>
-        </div>
+        <div class="summary-item"><div class="num">${total}</div><div class="lbl">إجمالي الإنجازات</div></div>
+        <div class="summary-item"><div class="num">${teachersCount}</div><div class="lbl">المعلمات</div></div>
+        <div class="summary-item"><div class="num">${benef}</div><div class="lbl">المستفيدون</div></div>
+        <div class="summary-item"><div class="num">${new Set(sorted.map(a => a.type)).size}</div><div class="lbl">أنواع الإنجازات</div></div>
       </div>
       <table>
         <thead>
@@ -816,7 +584,7 @@ function printReport() {
           ${sorted.map((a, i) => `
             <tr>
               <td>${i + 1}</td>
-              <td>${a.date || ''}</td>
+              <td>${normDate(a.date)}</td>
               <td>${a.teacher || ''}</td>
               <td>${a.type || ''}</td>
               <td>
@@ -829,24 +597,18 @@ function printReport() {
           `).join('')}
         </tbody>
       </table>
-      <div class="footer">
-        تم إنشاء التقرير آليًا بواسطة نظام إنجازات المعلمات
-      </div>
+      <div class="footer">تم إنشاء التقرير آليًا بواسطة نظام إنجازات المعلمات</div>
       <script>
         window.onload = () => { window.print(); };
       <\/script>
     </body>
-    </html>
-  `;
+    </html>`;
 
   const win = window.open('', '_blank');
   win.document.write(html);
   win.document.close();
 }
 
-// ══════════════════════════════════════════════════════════════
-//  التشغيل
-// ══════════════════════════════════════════════════════════════
 (async function init() {
   renderTypeCards();
   await fetchAchievements();
